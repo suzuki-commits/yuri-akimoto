@@ -244,8 +244,14 @@ dialog::backdrop { background: rgb(31 38 26 / .66); }
   .choose { gap: 5px; margin-block: 19px; }
   .choose button { padding-inline: 12px; font-size: 13px; gap: 4px; }
   .choose svg { width: 16px; }
-  .sheet[data-mode="pc"] { overscroll-behavior-inline: contain; }
-  .sheet[data-mode="pc"] img { width: 165%; max-width: none; margin-inline: -32.5%; }
+  /* PC版は左右の白い余白だけを詰め、作品の上下と拡大率を保つ。 */
+  .sheet[data-mode="pc"] img {
+    width: min(100%, calc(58vh * var(--pc-ratio)));
+    width: min(100%, calc(58dvh * var(--pc-ratio)));
+    aspect-ratio: var(--pc-ratio);
+    object-fit: cover;
+    object-position: center;
+  }
   .view-panel .source { margin-top: 14px; }
 }
 @media (max-width: 420px) {

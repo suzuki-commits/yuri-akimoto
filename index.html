@@ -12,7 +12,7 @@
   <meta property="og:title" content="秋元裕里｜Webデザイナー">
   <meta property="og:description" content="「やってみたい」が芽吹くデザイン。プロフィールと3つの制作事例をご紹介します。">
   <link rel="icon" type="image/svg+xml" href="images/mimosa.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body id="top">
   <a class="skip" href="#main">本文へ移動</a>
@@ -168,6 +168,9 @@
       const viewer = document.querySelector('#viewer');
       const sheet = viewer.querySelector('.sheet');
       const modes = [...viewer.querySelectorAll('[data-view]')];
+      // 3作品とも横1920pxの中央に作品があり、両脇は白い余白です。
+      // 左右の余白もすべて表示する場合は 1 に変更してください。
+      const pcZoom = 1.65;
       let current, desktop;
 
       function show(view) {
@@ -194,6 +197,8 @@
           }
           viewer.querySelector('#view-title').textContent = button.dataset.title;
           viewer.querySelector('a').href = link.href;
+          const ratio = Number(button.dataset.width) / Number(button.dataset.height);
+          sheet.style.setProperty('--pc-ratio', String(ratio / pcZoom));
           desktop = new Image();
           desktop.src = button.dataset.pc;
           show('mobile');
